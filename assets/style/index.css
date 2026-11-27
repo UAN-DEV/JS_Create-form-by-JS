@@ -1,0 +1,85 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 10px;
+  font-size: 15px;
+  color: white;
+}
+/* form-container */
+.form-container {
+  margin: 0 auto;
+  padding: 20px 30px;
+  width: 670px;
+  min-height: 770px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #3faaf5;
+}
+
+/* form-title */
+.form-title {
+  margin: 0 auto;
+  width: min-content;
+  text-align: center;
+}
+.form-title :first-child {
+  font-size: 40px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+.form-title :last-child {
+  font-size: 18px;
+  letter-spacing: 1.2px;
+}
+
+/* form-input */
+.form-input {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-input > * {
+  width: 48%;
+  padding: 25px;
+  border-radius: 5px;
+  border-style: none;
+  font-weight: bold;
+}
+.form-input ::placeholder {
+  font-size: 18px;
+  font-weight: normal;
+  opacity: 0.7;
+}
+
+/* form-radio */
+.form-radio {
+  display: flex;
+  border: 1px solid white;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+.form-radio input {
+  align-self: flex-start;
+  margin: 5px 15px 0 0;
+}
+
+.form-radio label {
+  font-size: 22px;
+}
+
+/* form-check */
+.form-check {
+  margin-left: 20px;
+}
+
+/* submit button */
+input[type="submit"] {
+  width: 100%;
+  padding: 15px;
+  background-color: #29d2d1;
+  border-radius: 5px;
+  border-style: none;
+  color: white;
+}
