@@ -1,12 +1,12 @@
 import { formConfiguration } from "./formConfiguration.js";
 
-function createEl({ tag, className, attributes, textContent, childrens }) {
+function createEl({ tag = 'div', className, attributes = {}, textContent = '', childrens = [] } = {}) {
   const el = document.createElement(tag);
-  
+
   if (className) el.className = className;
-  if (attributes) for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  Object.entries(attributes).forEach(([name, value]) => el.setAttribute(name, value))
   el.textContent = textContent;
-  if (Array.isArray(childrens)) el.append(...childrens.map((childConfig) => createEl(childConfig)))
+  el.append(...childrens.map(createEl))
 
   return el;
 }
