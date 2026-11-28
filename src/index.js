@@ -1,20 +1,34 @@
 import { formConfiguration } from "./formConfiguration.js";
 
-function createEl({ tag = 'div', className, attributes = {}, textContent = '', childrens = [] } = {}) {
-  const el = document.createElement(tag);
+class Element {
+  #config;
+  #element = null;
+  constructor(config) { this.#config = config };
 
-  if (className) el.className = className;
-  Object.entries(attributes).forEach(([name, value]) => el.setAttribute(name, value))
-  el.textContent = textContent;
-  el.append(...childrens.map(createEl))
-
-  return el;
+  render(target) {
+  this.#element = this.#createEl(this.#config);
+  const parent =
+    typeof target === "string"
+      ? /^[#.]/.test(target)
+        ? document.querySelector(target) : document.body.appendChild(document.createElement(target)) : null;
+  (parent ?? document.body).append(this.#element);
 }
 
-const form = createEl({
+  #createEl({ tag = "div", className, attributes = {}, textContent = "", childrens = [], }) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    Object.entries(attributes).forEach(([name, value]) => el.setAttribute(name, value), );
+    if (textContent) el.textContent = textContent;
+    el.append(...childrens.map((child) => this.#createEl(child)));
+    return el;
+  }
+}
+
+const myForm = new Element({
   tag: "form",
   className: "form-container",
   childrens: formConfiguration,
 });
-
-document.body.append(form);
+myForm.render(".art");
+myForm.render("#main1");
+myForm.render("main");
