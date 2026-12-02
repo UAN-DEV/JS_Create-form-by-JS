@@ -9,7 +9,7 @@ const passwordConfirmInputConfig = {
 const toggleButtonConfig =  { 
   tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password",}, text: '︶',
 };
-const errorElementConfig = { class: "error-message", attr: { id: "password-error" }, text: "Password did not match!" };
+const errorElementConfig = { class: "error-message", text: "Error!" };
 
 const formConfiguration = [
   {
@@ -30,7 +30,8 @@ const formConfiguration = [
     class: "form-input",
     childrens: [
       { tag: "input", attr: { id:"display-name", type: "text", placeholder: "Display name", }, },
-      { tag: "input", attr: { id:"email", type: "email", placeholder: "Email address", }, },
+      { class: "wrapper", childrens:[ { tag: "input", attr: { id:"email", type: "email", placeholder: "Email address", }, }, ]},
+      
     ],
   },
   {
@@ -79,4 +80,4 @@ const formConfiguration = [
   },
 ];
 
-export { formConfiguration, passwordInputConfig, passwordConfirmInputConfig, toggleButtonConfig, errorElementConfig }
+export { formConfiguration, passwordInputConfig, passwordConfirmInputConfig, toggleButtonConfig, errorElementConfig, }

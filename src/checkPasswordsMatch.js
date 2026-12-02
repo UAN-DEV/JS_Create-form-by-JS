@@ -3,11 +3,11 @@ import { createElement } from "./createElement.js";
 import { passwordInputConfig, passwordConfirmInputConfig, errorElementConfig } from "./configurationOfElements.js";
 
 export function checkPasswordsMatch() {
-  const confirmInput = document.getElementById(passwordConfirmInputConfig.attr.id);
-  const passwordInput = document.getElementById(passwordInputConfig.attr.id);
-  let errorElement = document.getElementById(errorElementConfig.attr.id);
+  const passwordInput = this.closest('.form-input');
+  const password = passwordInput.querySelector(`#${passwordInputConfig.attr.id}`);
+  const errorElement = passwordInput.querySelector(`.${errorElementConfig.class}`);
 
-  passwordInput.value === confirmInput.value
+  password.value === this.value
     ? errorElement?.remove()
-    : !errorElement && confirmInput.after(createElement(errorElementConfig));
+    : !errorElement && this.after(createElement({ ...errorElementConfig, text: 'Password did not match!' }));
 }
