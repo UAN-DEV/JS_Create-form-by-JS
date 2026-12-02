@@ -38,10 +38,24 @@ body {
   display: flex;
   justify-content: space-between;
 }
-
 .wrapper {
   position: relative;
+}
+.wrapper > input {
   width: 100%;
+}
+.wrapper.has-error::after {
+  position: absolute;
+  width: 80%;
+  top: 2px;
+  left: 10%;
+  border: 1px solid red;
+  content: attr(data-error);
+  border-radius: 4px;
+  color: red;
+  line-height: 1em;
+  text-align: center;
+  opacity: 0.5;
 }
 .toggle-password {
   position: absolute;
@@ -55,9 +69,7 @@ body {
 .form-input > * {
   width: 48%;
 }
-.wrapper > input {
-  width: 100%;
-}
+
 .form-input input {
   padding: 25px;
   border-radius: 5px;
@@ -114,4 +126,7 @@ input[type="submit"] {
   border-radius: 4px;
   opacity: 0.5;
 }
+
+
+
 

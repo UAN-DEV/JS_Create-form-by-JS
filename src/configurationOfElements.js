@@ -31,7 +31,6 @@ const formConfiguration = [
     childrens: [
       { tag: "input", attr: { id:"display-name", type: "text", placeholder: "Display name", }, },
       { class: "wrapper", childrens:[ { tag: "input", attr: { id:"email", type: "email", placeholder: "Email address", }, }, ]},
-      
     ],
   },
   {
