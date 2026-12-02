@@ -41,8 +41,17 @@ body {
 .wrapper {
   position: relative;
 }
+input {
+  transition: -webkit-text-stroke 0.3s ease, background-color 0.3s ease;
+}
 .wrapper > input {
   width: 100%;
+  background-color: #f3f4f6;
+}
+.wrapper > input:hover {
+  background-color: white;
+  -webkit-text-stroke: 0.5px #3faaf5;
+  paint-order: stroke fill;
 }
 .wrapper.has-error::after {
   position: absolute;
@@ -113,20 +122,12 @@ input[type="submit"] {
   border-style: none;
   color: white;
 }
-
-.error-message {
-  position: absolute;
-  width: 80%;
-  top: 2px;
-  left: calc(10%);
-  border: 1px solid red;
-  color: red;
-  line-height: 1em;
-  text-align: center;
-  border-radius: 4px;
-  opacity: 0.5;
+label,
+[type="submit"] {
+  cursor: pointer;
 }
-
-
-
-
+[type="submit"]:hover {
+  background-color: #23b7b6;
+  -webkit-text-stroke: 0.8px black;
+  paint-order: stroke fill;
+}

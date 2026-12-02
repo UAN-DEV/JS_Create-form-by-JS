@@ -1,61 +1,50 @@
 'use strict'
 
-const passwordInputConfig = { 
-  tag: "input", attr: { id:"password", type: "password", placeholder: "Password", }, 
-};
-const passwordConfirmInputConfig = { 
-  tag: "input", attr: { id:"password-confirm", type: "password", placeholder: "Password comfirmation", }, 
-};
-const toggleButtonConfig =  { 
-  tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password",}, text: '︶',
-};
-const errorElementConfig = { class: "error-message", text: "Error!" };
+const firstNameInputConfig = {tag: "input", attr: {id:"first-name", type: "text", placeholder: "First name"}};
+const lastNameInputConfig = {tag: "input", attr: {id:"last-name", type: "text", placeholder: "Last name"}};
+const displayNameInputConfig = {tag: "input", attr: {id:"display-name", type: "text", placeholder: "Display name"}};
+const emailInputConfig = {tag: "input", attr: {id:"email", type: "email", placeholder: "Email address"}};
+const passwordInputConfig = {tag: "input", attr: {id:"password", type: "password", placeholder: "Password"}};
+const passwordConfirmInputConfig = 
+{tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password comfirmation"}};
 
-const formConfiguration = [
-  {
-    class: "form-title",
+const toggleButtonConfig = 
+{tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password"}, text: '︶'};
+
+const formConfig = [
+  { class: "form-title",
     childrens: [
       { tag: "h2", text: "Create an account", },
       { tag: "p", text: "We always keep your name and email address private.", },
     ],
   },
-  {
-    class: "form-input",
-    childrens: [
-      { tag: "input", attr: { id:"first-name", type: "text", placeholder: "First name", }, },
-      { tag: "input", attr: { id:"last-name", type: "text", placeholder: "Last name", }, },
-    ],
+  { class: "form-input",
+    childrens: 
+      [{ class: "wrapper", childrens:[ firstNameInputConfig ]}, { class: "wrapper", childrens:[ lastNameInputConfig ]}],
   },
-  {
-    class: "form-input",
-    childrens: [
-      { tag: "input", attr: { id:"display-name", type: "text", placeholder: "Display name", }, },
-      { class: "wrapper", childrens:[ { tag: "input", attr: { id:"email", type: "email", placeholder: "Email address", }, }, ]},
-    ],
+  { class: "form-input",
+    childrens: 
+      [{ class: "wrapper", childrens:[ displayNameInputConfig ]}, { class: "wrapper", childrens:[ emailInputConfig ]}],
   },
-  {
-    class: "form-input",
+  { class: "form-input",
     childrens: [
       { class: "wrapper", childrens:[ passwordInputConfig, toggleButtonConfig ]},
       { class: "wrapper", childrens:[ passwordConfirmInputConfig, toggleButtonConfig ]},
     ],
   },
 
-  {
-    class: "form-radio",
+  { class: "form-radio",
     childrens: [
       { tag: "input", attr: { id: "bayer", type: "radio", name: "radio", }, },
-      {
-        class: "input-label",
+      { class: "input-label",
         childrens: [
           { tag: "label", attr: { for: "bayer" }, text: "Join As a Buyer", },
-          { tag: "p", text: " I am looking for a Name, Logo or Tagline for my business, brand or product.", },
+          { tag: "p", text: "I am looking for a Name, Logo or Tagline for my business, brand or product.", },
         ],
       },
     ],
   },
-  {
-    class: "form-radio",
+  { class: "form-radio",
     childrens: [
       { tag: "input", attr: { id: "seller", type: "radio", name: "radio", }, },
       {
@@ -67,16 +56,21 @@ const formConfiguration = [
       },
     ],
   },
-  {
-    class: "form-check",
+  { class: "form-check",
     childrens: [
       { tag: "input", attr: { id: "allow", type: "checkbox", name: "radio", }, },
-      { tag: "label", attr: { for: "allow" }, text: "   Allow Squadhelp to send marketing/promotional offers from time to time", },
+      { tag: "label", attr: { for: "allow" }, text: "Allow Squadhelp to send marketing/promotional offers from time to time", },
     ],
   },
-  {
-    tag: "input", attr: { id: "submit", type: "submit", name: "create", value: "Create account", },
-  },
+  {tag: "input", attr: { id: "submit", type: "submit", name: "create", value: "Create account", }},
 ];
 
-export { formConfiguration, passwordInputConfig, passwordConfirmInputConfig, toggleButtonConfig, errorElementConfig, }
+export {
+  formConfig,
+  firstNameInputConfig,
+  lastNameInputConfig,
+  displayNameInputConfig,
+  emailInputConfig,
+  passwordInputConfig,
+  passwordConfirmInputConfig,
+};

@@ -9,3 +9,8 @@ export const validateField = (validator = Boolean, errorMessage = 'Error!') => (
 };
 
 
+// Валидатор для проверки соответствия одного поля другому
+export const matchField = (targetField) => (value) => value === targetField.value;
+
+// Валидатор для проверки по Regex
+export const test = (regExp) => (str) => regExp.test(str);
