@@ -1,6 +1,6 @@
 'use strict'
 
-export function createElement({ tag = "div", class: className, attr = {}, text = "", childrens = [], } = {}) {
+export default function createElement({ tag = "div", class: className, attr = {}, text = "", childrens = [], } = {}) {
   const el = document.createElement(tag);
 
   if (className) el.className = className;

@@ -66,11 +66,11 @@ const formConfig = [
 ];
 
 export {
-  formConfig,
-  firstNameInputConfig,
-  lastNameInputConfig,
-  displayNameInputConfig,
-  emailInputConfig,
-  passwordInputConfig,
-  passwordConfirmInputConfig,
+  formConfig as form,
+  firstNameInputConfig as firstName,
+  lastNameInputConfig as lastName,
+  displayNameInputConfig as displayName,
+  emailInputConfig as email,
+  passwordInputConfig as password,
+  passwordConfirmInputConfig as passwordConfirm,
 };

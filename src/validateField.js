@@ -1,6 +1,6 @@
 "use strict";
 
-export const validateField = (validator = Boolean, errorMessage = 'Error!') => (e) => {
+export default (validator = Boolean, errorMessage = 'Error!') => (e) => {
   const field = e.currentTarget;
   const wrapper = field.parentElement;
 
