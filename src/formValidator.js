@@ -23,7 +23,9 @@ export default class FormValidator {
         const input = btn.parentElement.querySelector('input');
         if (!input) return;
 
-        [input.type, btn.textContent] = input.type === 'password' ? ['text', '👁️'] : ['password', '︶'];
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        btn.classList.toggle('is-visible', isPassword);
       });
     });
 
@@ -76,7 +78,7 @@ export default class FormValidator {
     this.form.querySelectorAll('.toggle-password').forEach((btn) => {
       const input = btn.parentElement.querySelector('input');
       if (input) input.type = 'password';
-      btn.textContent = '︶';
+      btn.classList.remove('is-visible');
     });
   }
 }

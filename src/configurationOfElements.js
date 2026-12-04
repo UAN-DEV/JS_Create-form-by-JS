@@ -9,7 +9,7 @@ const passwordConfirmInputConfig =
 {tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password comfirmation"}};
 
 const toggleButtonConfig = 
-{tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password"}, text: '︶'};
+{tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password"}};
 
 const formConfig = [
   { class: "form-title",

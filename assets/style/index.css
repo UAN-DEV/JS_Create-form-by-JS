@@ -75,6 +75,12 @@ input {
   cursor: pointer;
   font-size: 12px;
 }
+.toggle-password::after {
+  content: '︶';
+}
+.toggle-password.is-visible::after {
+  content: '👁️';
+}
 .form-input > * {
   width: 48%;
 }
