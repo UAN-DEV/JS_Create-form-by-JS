@@ -4,7 +4,7 @@ import { firstName, lastName, displayName, email, password, passwordConfirm} fro
 const NAME_REGEX = /^[a-zA-Z'-]{2,30}$/;
 const DISPLAY_NAME_REGEX = /^[a-zA-Z0-9_-]{3,20}$/;
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)\S{8,}$/;
 
 const matchField = (targetField) => (value) => value === targetField.value;
 const test = (regExp) => (str) => regExp.test(str);
