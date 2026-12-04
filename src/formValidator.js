@@ -10,7 +10,7 @@ export default class FormValidator {
 
   init() {
     this.rules.forEach(
-      ({ field, validator, message, eventName = "input", syncWith }) => {
+      ({ field, validator, message, eventName = "change", syncWith }) => {
         const validate = () => this.validateSingleField(field, validator, message);
         field.addEventListener(eventName, validate);
 
