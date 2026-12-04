@@ -35,7 +35,7 @@ const formConfig = [
 
   { class: "form-radio",
     childrens: [
-      { tag: "input", attr: { id: "bayer", type: "radio", name: "radio", checked: 'true'}, },
+      { tag: "input", attr: { id: "bayer", type: "radio", name: "radio", checked: ''}, },
       { class: "input-label",
         childrens: [
           { tag: "label", attr: { for: "bayer" }, text: "Join As a Buyer", },

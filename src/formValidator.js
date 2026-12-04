@@ -40,6 +40,7 @@ export default class FormValidator {
 
       if (this.onSubmit) {
         this.onSubmit(this.getData());
+        this.reset();
       }
     });
   }
@@ -59,7 +60,7 @@ export default class FormValidator {
     const inputs = this.form.querySelectorAll("input, select, textarea");
 
     inputs.forEach(({ id, type, checked, value }) => {
-      data[id] = type === "radio" || type === "checkbox" ? String(checked) : (data[id] = value)});
+      data[id] = type === "radio" || type === "checkbox" ? String(checked) : value});
 
     return data;
   }
