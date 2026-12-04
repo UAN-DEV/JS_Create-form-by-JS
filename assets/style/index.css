@@ -53,7 +53,7 @@ input {
   -webkit-text-stroke: 0.5px #3faaf5;
   paint-order: stroke fill;
 }
-.wrapper.has-error::after {
+.wrapper.error::after {
   position: absolute;
   width: 80%;
   top: 2px;
@@ -66,7 +66,7 @@ input {
   text-align: center;
   opacity: 0.5;
 }
-.toggle-password {
+.btn-toggles {
   position: absolute;
   right: 3px;
   top: calc(50% - 6px);
@@ -75,10 +75,10 @@ input {
   cursor: pointer;
   font-size: 12px;
 }
-.toggle-password::after {
+.btn-toggles::after {
   content: '︶';
 }
-.toggle-password.is-visible::after {
+.btn-toggles.is-visible::after {
   content: '👁️';
 }
 .form-input > * {

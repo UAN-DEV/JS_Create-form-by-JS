@@ -9,7 +9,7 @@ const passwordConfirmInputConfig =
 {tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password comfirmation"}};
 
 const toggleButtonConfig = 
-{tag: "button", class: "toggle-password", attr: {type: "button", 'aria-label': "Show password"}};
+{tag: "button", class: "btn-toggles", attr: {type: "button", name: 'toggle', 'aria-label': "Show password"}};
 
 const formConfig = [
   { class: "form-title",
@@ -35,7 +35,7 @@ const formConfig = [
 
   { class: "form-radio",
     childrens: [
-      { tag: "input", attr: { id: "bayer", type: "radio", name: "radio", "data-bool": '', checked: ''}, },
+      { tag: "input", attr: { id: "bayer", type: "radio", name: "check", checked: ''}, },
       { childrens: [
           { tag: "label", attr: { for: "bayer" }, text: "Join As a Buyer", },
           { tag: "p", text: "I am looking for a Name, Logo or Tagline for my business, brand or product.", },
@@ -45,7 +45,7 @@ const formConfig = [
   },
   { class: "form-radio",
     childrens: [
-      { tag: "input", attr: { id: "seller", type: "radio", name: "radio", "data-bool": '' }, }, //"data-bool" - if need data in 'checked'
+      { tag: "input", attr: { id: "seller", type: "radio", name: "check"}, },
       { childrens: [
           { tag: "label", attr: { for: "seller" }, text: "Join As a Creative or Marketplace Seller", },
           { tag: "p", text: "I plan to submit neme ideas, Logo designs or sell names in Domain Marketplace.", },
@@ -55,7 +55,7 @@ const formConfig = [
   },
   { class: "form-check",
     childrens: [
-      { tag: "input", attr: { id: "allow", type: "checkbox", name: "checkbox", "data-bool": '' }, },
+      { tag: "input", attr: { id: "allow", type: "checkbox", name: "check"}, },
       { tag: "label", attr: { for: "allow" }, text: "Allow Squadhelp to send marketing/promotional offers from time to time", },
     ],
   },
