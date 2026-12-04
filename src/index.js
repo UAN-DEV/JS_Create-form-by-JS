@@ -1,17 +1,6 @@
-import { form } from "./configurationOfElements.js";
-import createElement from "./createElement.js";
-import FormValidator from "./formValidator.js";
-import { createValidationRules } from "./createValidationRules.js";
+import formConfig from "./configurationOfElements.js";
+import AuthForm from "./authForm.js";
 
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++//
-// 1. HW JS Create form by JS - создать форму с помощью API DOM.
-const formField = createElement({ tag: 'form', class: 'form-container', childrens: form });
-document.body.append(formField);
+const authForm = new AuthForm(formConfig, (data) => console.log('authForm data:', data));
 
-//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++//
-// 2-3. HW JS. Password, Email and rest fields validation
-const validationRules = createValidationRules(formField);
-
-const validatorForm = new FormValidator(formField, validationRules, (formData) => {
-  console.log('formData:', formData);
-});
+authForm.mount();

@@ -66,7 +66,6 @@ const formConfig = [
 ];
 
 export {
-  formConfig as form,
   firstNameInputConfig as firstName,
   lastNameInputConfig as lastName,
   displayNameInputConfig as displayName,
@@ -74,3 +73,5 @@ export {
   passwordInputConfig as password,
   passwordConfirmInputConfig as passwordConfirm,
 };
+
+export default formConfig;

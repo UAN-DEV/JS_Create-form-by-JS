@@ -1,7 +1,7 @@
 'use strict'
 import { firstName, lastName, displayName, email, password, passwordConfirm} from "./configurationOfElements.js";
 
-export function createValidationRules(form) {
+export default function createValidationRules(form) {
   const nameRegex = /^[a-zA-Z'-]{2,30}$/;
   const displayNameRegex = /^[a-zA-Z0-9_-]{3,20}$/;
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
