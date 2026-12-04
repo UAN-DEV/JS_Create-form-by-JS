@@ -1,34 +1,17 @@
-import { formConfiguration } from "./formConfiguration.js";
+import { form } from "./configurationOfElements.js";
+import createElement from "./createElement.js";
+import FormValidator from "./formValidator.js";
+import { createValidationRules } from "./createValidationRules.js";
 
-class Element {
-  #config;
-  #element = null;
-  constructor(config) { this.#config = config };
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++//
+// 1. HW JS Create form by JS - создать форму с помощью API DOM.
+const formField = createElement({ tag: 'form', class: 'form-container', childrens: form });
+document.body.append(formField);
 
-  render(target) {
-  this.#element = this.#createEl(this.#config);
-  const parent =
-    typeof target === "string"
-      ? /^[#.]/.test(target)
-        ? document.querySelector(target) : document.body.appendChild(document.createElement(target)) : null;
-  (parent ?? document.body).append(this.#element);
-}
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++//
+// 2-3. HW JS. Password, Email and rest fields validation
+const validationRules = createValidationRules(formField);
 
-  #createEl({ tag = "div", className, attributes = {}, textContent = "", childrens = [], }) {
-    const el = document.createElement(tag);
-    if (className) el.className = className;
-    Object.entries(attributes).forEach(([name, value]) => el.setAttribute(name, value), );
-    if (textContent) el.textContent = textContent;
-    el.append(...childrens.map((child) => this.#createEl(child)));
-    return el;
-  }
-}
-
-const myForm = new Element({
-  tag: "form",
-  className: "form-container",
-  childrens: formConfiguration,
+const validatorForm = new FormValidator(formField, validationRules, (formData) => {
+  console.log('formData:', formData);
 });
-myForm.render(".art");
-myForm.render("#main1");
-myForm.render("main");

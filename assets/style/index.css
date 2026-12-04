@@ -38,9 +38,48 @@ body {
   display: flex;
   justify-content: space-between;
 }
-
+.wrapper {
+  position: relative;
+}
+input {
+  transition: -webkit-text-stroke 0.3s ease, background-color 0.3s ease;
+}
+.wrapper > input {
+  width: 100%;
+  background-color: #f3f4f6;
+}
+.wrapper > input:hover {
+  background-color: white;
+  -webkit-text-stroke: 0.5px #3faaf5;
+  paint-order: stroke fill;
+}
+.wrapper.has-error::after {
+  position: absolute;
+  width: 80%;
+  top: 2px;
+  left: 10%;
+  border: 1px solid red;
+  content: attr(data-error);
+  border-radius: 4px;
+  color: red;
+  line-height: 1em;
+  text-align: center;
+  opacity: 0.5;
+}
+.toggle-password {
+  position: absolute;
+  right: 3px;
+  top: calc(50% - 6px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
 .form-input > * {
   width: 48%;
+}
+
+.form-input input {
   padding: 25px;
   border-radius: 5px;
   border-style: none;
@@ -82,4 +121,13 @@ input[type="submit"] {
   border-radius: 5px;
   border-style: none;
   color: white;
+}
+label,
+[type="submit"] {
+  cursor: pointer;
+}
+[type="submit"]:hover {
+  background-color: #23b7b6;
+  -webkit-text-stroke: 0.8px black;
+  paint-order: stroke fill;
 }
