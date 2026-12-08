@@ -54,7 +54,7 @@ export default class FormValidator {
   }
 
   getData(data = {}) {
-    for (const el of this.form.elements) el.id && (data[el.id] = el.name === 'check' ? el.checked : el.value);
+    for (const el of this.form.elements) el.id && !el.id?.includes('password') && (data[el.id] = el.name === 'check' ? el.checked : el.value);
     return data;
   }
 
