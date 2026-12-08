@@ -5,16 +5,25 @@ export default class FormValidator {
     this.form = form;
     this.rules = rules;
     this.onSubmit = onSubmit;
-    this.btnToggles = form.elements['toggle'];
+    this.timers = new Map();
+    this.btnToggles = form.elements['toggle'].length ? form.elements['toggle'] : [form.elements['toggle']];
     this.init();
+  }
+  validateWithDelay(field, fn, delay) {
+    return (...args) => {
+      clearTimeout(this.timers.get(field));
+      const timerId = setTimeout(() => {this.timers.delete(field), fn(...args)}, delay);
+      this.timers.set(field, timerId);
+    };
   }
 
   init() {
     this.rules.forEach(
-      ({ field, validator, message, eventName = 'change', syncWith }) => {
+      ({ field, validator, message, eventName = 'change', syncWith, delay = 0 }) => {
         const validate = () => this.validateSingleField(field, validator, message);
-        
-        field.addEventListener(eventName, validate);
+        const handler = delay > 0 ? this.validateWithDelay(field, validate, delay) : validate;
+
+        field.addEventListener(eventName, handler);
         syncWith && syncWith.addEventListener('input', () => field.value && validate());
       },
     );

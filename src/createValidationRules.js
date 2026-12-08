@@ -23,13 +23,15 @@ export default function createValidationRules(form) {
     { field: firstNameField, validator: test(NAME_REGEX), message: 'Please enter a valid name' },
     { field: lastNameField, validator: test(NAME_REGEX), message: 'Please enter a valid name' },
     { field: displayNameField, validator: test(DISPLAY_NAME_REGEX), message: 'Please enter a valid display name'},
-    { field: emailField, validator: test(EMAIL_REGEX), message: 'Invalid email address!', eventName: 'input' },
-    { field: passwordField, validator: test(PASSWORD_REGEX), message: 'Incorrect password', eventName: 'input' },
+    { field: emailField, validator: test(EMAIL_REGEX), message: 'Invalid email address!', eventName: 'input', delay: 1000 },
+    { field: passwordField, validator: test(PASSWORD_REGEX), message: 'Incorrect password', eventName: 'input', delay: 1000 },
     {
       field: passwordConfirmField,
       validator: matchField(passwordField),
       message: 'Passwords do not match!', 
       eventName: 'input',
-      syncWith: passwordField},
+      syncWith: passwordField,
+      delay: 1000
+    },
   ];
 }
