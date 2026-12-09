@@ -32,7 +32,7 @@ const formConfig = [
       { class: "wrapper", childrens:[ passwordConfirmInputConfig, toggleButtonConfig ]},
     ],
   },
-
+ 
   { class: "form-radio",
     childrens: [
       { tag: "input", attr: { id: "bayer", type: "radio", name: "check", checked: ''}, },
@@ -61,14 +61,5 @@ const formConfig = [
   },
   {tag: "input", attr: { type: "submit", name: "create", value: "Create account", }},
 ];
-
-export {
-  firstNameInputConfig as firstName,
-  lastNameInputConfig as lastName,
-  displayNameInputConfig as displayName,
-  emailInputConfig as email,
-  passwordInputConfig as password,
-  passwordConfirmInputConfig as passwordConfirm,
-};
 
 export default formConfig;

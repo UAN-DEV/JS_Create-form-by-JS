@@ -1,5 +1,4 @@
 'use strict'
-import { firstName, lastName, displayName, email, password, passwordConfirm} from "./configurationOfElements.js";
 
 const NAME_REGEX = /^[a-zA-Z'-]{2,30}$/;
 const DISPLAY_NAME_REGEX = /^[a-zA-Z0-9_-]{3,20}$/;
@@ -8,30 +7,23 @@ const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)\S{8,}$/;
 
 const matchField = (targetField) => (value) => value === targetField.value;
 const test = (regExp) => (str) => regExp.test(str);
+const formFieldsRules = [
+    { id: 'first-name', regExp: NAME_REGEX, errorMessage: 'Please enter a valid name' },
+    { id: 'last-name', regExp: NAME_REGEX, errorMessage: 'Please enter a valid name' },
+    { id: 'display-name', regExp: DISPLAY_NAME_REGEX, errorMessage: 'Please enter a valid display name'},
+    { id: 'email', regExp: EMAIL_REGEX, errorMessage: 'Invalid email address!', event: 'input'},
+    { id: 'password', regExp: PASSWORD_REGEX, errorMessage: 'Incorrect password', event: 'input'},
+    { id: 'password-confirm', syncWithField: 'password',errorMessage: 'Passwords do not match!', event: 'input'},
+  ];
 
 export default function createValidationRules(form) {
-  const {
-    [firstName.attr.id]: firstNameField,
-    [lastName.attr.id]: lastNameField,
-    [displayName.attr.id]: displayNameField,
-    [email.attr.id]: emailField,
-    [password.attr.id]: passwordField,
-    [passwordConfirm.attr.id]: passwordConfirmField,
-  } = form.elements;
-
-  return [
-    { field: firstNameField, validator: test(NAME_REGEX), message: 'Please enter a valid name' },
-    { field: lastNameField, validator: test(NAME_REGEX), message: 'Please enter a valid name' },
-    { field: displayNameField, validator: test(DISPLAY_NAME_REGEX), message: 'Please enter a valid display name'},
-    { field: emailField, validator: test(EMAIL_REGEX), message: 'Invalid email address!', eventName: 'input', delay: 1000 },
-    { field: passwordField, validator: test(PASSWORD_REGEX), message: 'Incorrect password', eventName: 'input', delay: 1000 },
+    return formFieldsRules.map( el => form.elements[el.id] && 
     {
-      field: passwordConfirmField,
-      validator: matchField(passwordField),
-      message: 'Passwords do not match!', 
-      eventName: 'input',
-      syncWith: passwordField,
-      delay: 1000
-    },
-  ];
-}
+      field: form.elements[el.id],
+      validator: el.regExp ? test(el.regExp) : el.syncWithField ? matchField(form.elements[el.syncWithField]) : null,
+      message: el.errorMessage, 
+      eventName: el.event,
+      delay: el.event === 'input' ? 700 : null
+    }
+  ).filter(Boolean)
+  } 
