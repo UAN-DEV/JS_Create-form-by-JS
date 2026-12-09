@@ -6,7 +6,8 @@ export default class FormValidator {
     this.rules = rules;
     this.onSubmit = onSubmit;
     this.timers = new Map();
-    this.btnToggles = form.elements['toggle'].length ? form.elements['toggle'] : [form.elements['toggle']];
+    const toggles = form.elements['toggle'];
+    this.btnToggles = toggles ? (toggles.length ? Array.from(toggles) : [toggles]) : [];
     this.init();
   }
   validateWithDelay(field, fn, delay) {

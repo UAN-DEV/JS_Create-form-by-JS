@@ -6,7 +6,7 @@ const displayNameInputConfig = {tag: "input", attr: {id:"display-name", type: "t
 const emailInputConfig = {tag: "input", attr: {id:"email", type: "email", placeholder: "Email address"}};
 const passwordInputConfig = {tag: "input", attr: {id:"password", type: "password", placeholder: "Password"}};
 const passwordConfirmInputConfig = 
-{tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password comfirmation"}};
+{tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password confirmation"}};
 
 const toggleButtonConfig = 
 {tag: "button", class: "btn-toggles", attr: {type: "button", name: 'toggle', 'aria-label': "Show password"}};
@@ -43,23 +43,20 @@ const formConfig = [
       },
     ],
   },
-  { class: "form-radio",
-    childrens: [
-      { tag: "input", attr: { id: "seller", type: "radio", name: "check"}, },
-      { childrens: [
-          { tag: "label", attr: { for: "seller" }, text: "Join As a Creative or Marketplace Seller", },
-          { tag: "p", text: "I plan to submit neme ideas, Logo designs or sell names in Domain Marketplace.", },
-        ],
-      },
-    ],
-  },
+  `<div class="form-radio">
+      <input id="seller" type="radio" name="check">
+      <div>
+        <label for="seller">Join As a Creative or Marketplace Seller</label>
+        <p>I plan to submit name ideas, Logo designs or sell names in Domain Marketplace.</p>
+      </div>
+    </div>`,
   { class: "form-check",
     childrens: [
       { tag: "input", attr: { id: "allow", type: "checkbox", name: "check"}, },
       { tag: "label", attr: { for: "allow" }, text: "Allow Squadhelp to send marketing/promotional offers from time to time", },
     ],
   },
-  {tag: "input", attr: { type: "submit", name: "create", value: "Create account", }},
+  '<input type="submit" name="create" value="Create account"></input>',
 ];
 
 export default formConfig;

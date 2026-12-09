@@ -15,6 +15,7 @@ const formFieldsRules = [
     { id: 'password', regExp: PASSWORD_REGEX, errorMessage: 'Incorrect password', event: 'input'},
     { id: 'password-confirm', syncWithField: 'password',errorMessage: 'Passwords do not match!', event: 'input'},
   ];
+const DELAY_VALIDATION = 700;
 
 export default function createValidationRules(form) {
     return formFieldsRules.map( el => form.elements[el.id] && 
@@ -23,7 +24,8 @@ export default function createValidationRules(form) {
       validator: el.regExp ? test(el.regExp) : el.syncWithField ? matchField(form.elements[el.syncWithField]) : null,
       message: el.errorMessage, 
       eventName: el.event,
-      delay: el.event === 'input' ? 700 : null
+      delay: el.event === 'input' ? DELAY_VALIDATION : null,
+      syncWith: form.elements[el.syncWithField]
     }
   ).filter(Boolean)
-  } 
+} 
