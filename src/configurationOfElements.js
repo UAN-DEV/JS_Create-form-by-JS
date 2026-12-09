@@ -1,15 +1,12 @@
 'use strict'
 
-const firstNameInputConfig = {tag: "input", attr: {id:"first-name", type: "text", placeholder: "First name"}};
-const lastNameInputConfig = {tag: "input", attr: {id:"last-name", type: "text", placeholder: "Last name"}};
-const displayNameInputConfig = {tag: "input", attr: {id:"display-name", type: "text", placeholder: "Display name"}};
-const emailInputConfig = {tag: "input", attr: {id:"email", type: "email", placeholder: "Email address"}};
-const passwordInputConfig = {tag: "input", attr: {id:"password", type: "password", placeholder: "Password"}};
-const passwordConfirmInputConfig = 
-{tag: "input", attr: {id:"password-confirm", type: "password", placeholder: "Password confirmation"}};
-
-const toggleButtonConfig = 
-{tag: "button", class: "btn-toggles", attr: {type: "button", name: 'toggle', 'aria-label': "Show password"}};
+const firstNameInputConfig = '<input id="first-name" type="text" placeholder="First name">';
+const lastNameInputConfig = '<input id="last-name" type="text" placeholder="Last name">';
+const displayNameInputConfig = '<input id="display-name" type="text" placeholder="Display name">';
+const emailInputConfig = '<input id="email" type="email" placeholder="Email address">';
+const passwordInputConfig = '<input id="password" type="password" placeholder="Password">';
+const passwordConfirmInputConfig = '<input id="password-confirm" type="password" placeholder="Password confirmation">';
+const toggleButtonConfig = '<button class="btn-toggles" type="button" name="toggle" aria-label="Show password"></button>';
 
 const formConfig = [
   { class: "form-title",
